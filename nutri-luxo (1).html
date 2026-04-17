@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitale Nutrition | Dr. Rafael Monteiro — Nutricionista Clínico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --preto:#06080A;
+  --preto2:#0D1117;
+  --preto3:#141C26;
+  --verde:#1A7A5E;
+  --verde-claro:#22A87D;
+  --verde-escuro:#0D4D3A;
+  --verde-brilho:#4ECDA4;
+  --verde-sutil:rgba(26,122,94,0.12);
+  --cinza:#7A8894;
+  --cinza-claro:#B8C4CE;
+  --branco:#F2F6F4;
+  --linha:rgba(26,122,94,0.18);
+  --linha-forte:rgba(26,122,94,0.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--preto);color:var(--branco);cursor:none;overflow-x:hidden}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.3}
+
+/* CURSOR */
+#cur{position:fixed;width:5px;height:5px;background:var(--verde-claro);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .08s}
+#cur-ring{position:fixed;width:30px;height:30px;border:1px solid var(--verde-claro);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .22s ease;opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;background:rgba(6,8,10,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--linha)}
+.nav-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:82px}
+.logo-wrap{display:flex;flex-direction:column;align-items:center}
+.logo-top{display:flex;align-items:center;gap:12px}
+.logo-line{width:24px;height:1px;background:linear-gradient(to right,transparent,var(--verde-claro))}
+.logo-line.r{background:linear-gradient(to left,transparent,var(--verde-claro))}
+.logo-text{font-family:'Cinzel',serif;font-size:18px;font-weight:400;letter-spacing:7px;color:var(--branco);text-decoration:none}
+.logo-sub{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--verde-claro);margin-top:4px;font-weight:200}
+.nav-tel{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);text-decoration:none;font-weight:200;transition:color .3s}
+.nav-tel:hover{color:var(--verde-claro)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--cinza);text-decoration:none;font-weight:300;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--verde-claro);transform:scaleX(0);transition:transform .3s;transform-origin:center}
+.nav-links a:hover{color:var(--verde-claro)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1900&q=90') center/cover no-repeat;filter:grayscale(30%) brightness(.22)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(6,8,10,.97) 45%,rgba(13,77,58,.15) 100%)}
+/* ornamento SVG */
+.hero-ornament{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:460px;height:460px;opacity:.045}
+.hero-ornament circle,.hero-ornament line,.hero-ornament path{stroke:var(--verde-claro);fill:none;stroke-width:.5}
+.hero-content{position:relative;z-index:2;max-width:1300px;margin:0 auto;padding:0 5%;width:100%;padding-top:82px}
+.hero-eyebrow{display:flex;align-items:center;gap:18px;margin-bottom:44px;opacity:0;animation:fadeUp .9s .2s ease both}
+.hero-eyebrow-line{width:50px;height:1px;background:linear-gradient(to right,transparent,var(--verde-claro))}
+.hero-eyebrow span{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--verde-claro);font-weight:300}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(42px,7vw,96px);font-weight:300;line-height:1;letter-spacing:1px;color:var(--branco);margin-bottom:18px;opacity:0;animation:fadeUp .9s .35s ease both}
+.hero h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro);font-weight:300;font-size:1.06em}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.2vw,24px);font-weight:300;font-style:italic;color:var(--cinza-claro);margin-bottom:50px;opacity:0;animation:fadeUp .9s .5s ease both}
+.hero-desc{font-size:14px;line-height:2;color:var(--cinza);max-width:440px;margin-bottom:64px;font-weight:200;opacity:0;animation:fadeUp .9s .65s ease both}
+.hero-actions{display:flex;align-items:center;gap:40px;opacity:0;animation:fadeUp .9s .8s ease both}
+.btn-verde{font-size:10px;letter-spacing:4px;text-transform:uppercase;background:linear-gradient(135deg,var(--verde-escuro),var(--verde),var(--verde-claro),var(--verde));background-size:300% 300%;color:var(--branco);padding:18px 44px;border:none;cursor:none;font-family:'DM Sans',sans-serif;font-weight:400;text-decoration:none;display:inline-block;animation:greenShimmer 5s ease infinite;transition:transform .2s,box-shadow .2s}
+.btn-verde:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(26,122,94,.35)}
+@keyframes greenShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn-ghost{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--cinza-claro);text-decoration:none;display:flex;align-items:center;gap:12px;transition:color .3s;font-weight:300}
+.btn-ghost:hover{color:var(--verde-claro)}
+.btn-ghost::after{content:'→';font-size:16px;transition:transform .3s}
+.btn-ghost:hover::after{transform:translateX(6px)}
+.scroll-ind{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s 1.2s ease both}
+.scroll-ind span{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--verde-claro);font-weight:300}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--verde-claro),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:.6}50%{transform:scaleY(.6);opacity:1}}
+.hero-nums{position:absolute;right:5%;bottom:80px;display:flex;flex-direction:column;gap:32px;opacity:0;animation:fadeUp .9s 1s ease both}
+.hero-num-item{text-align:right;padding-right:20px;border-right:1px solid var(--linha)}
+.hero-num-val{font-family:'Cinzel',serif;font-size:28px;font-weight:300;color:var(--verde-claro);line-height:1}
+.hero-num-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cinza);margin-top:4px}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;justify-content:center;gap:20px;padding:60px 5%}
+.div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--linha))}
+.div-line.r{background:linear-gradient(to left,transparent,var(--linha))}
+.div-ornament{font-family:'Cinzel',serif;font-size:12px;color:var(--verde-claro);letter-spacing:5px;display:flex;align-items:center;gap:14px}
+.div-ornament::before,.div-ornament::after{content:'◆';font-size:7px;color:var(--verde-claro);opacity:.6}
+
+/* SOBRE */
+.sobre{padding:80px 5% 120px;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.sobre-imgs{position:relative}
+.img-principal{width:78%;aspect-ratio:3/4;object-fit:cover;object-position:top center;filter:grayscale(15%) brightness(.88);display:block;border:1px solid var(--linha)}
+.img-secundaria{position:absolute;bottom:-40px;right:0;width:52%;aspect-ratio:1;object-fit:cover;object-position:top;filter:grayscale(15%);border:1px solid var(--linha)}
+.sobre-badge{position:absolute;top:40px;left:-20px;background:var(--preto2);border:1px solid var(--verde-claro);padding:20px 24px;text-align:center;z-index:2}
+.sobre-badge strong{display:block;font-family:'Cinzel',serif;font-size:30px;font-weight:300;color:var(--verde-claro)}
+.sobre-badge span{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--cinza)}
+.section-label{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--verde-claro);margin-bottom:24px;display:flex;align-items:center;gap:14px;font-weight:300}
+.section-label::before{content:'';width:28px;height:1px;background:var(--verde-claro);display:block}
+.sobre h2{font-family:'Cinzel',serif;font-size:clamp(26px,3vw,40px);font-weight:300;line-height:1.3;color:var(--branco);margin-bottom:10px;letter-spacing:1px}
+.sobre h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro)}
+.sobre-divline{width:56px;height:1px;background:linear-gradient(to right,var(--verde-claro),transparent);margin:28px 0}
+.sobre p{font-size:14px;line-height:2.1;color:var(--cinza);margin-bottom:18px;font-weight:200}
+.sobre-crps{display:flex;gap:36px;margin-top:36px;padding-top:32px;border-top:1px solid var(--linha)}
+.crp-bloco strong{display:block;font-family:'Cinzel',serif;font-size:17px;font-weight:300;color:var(--verde-claro)}
+.crp-bloco span{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);margin-top:4px;display:block}
+.btn-outline{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--verde-claro);border:1px solid var(--verde-claro);padding:14px 32px;text-decoration:none;margin-top:36px;transition:all .3s;cursor:none;font-weight:300}
+.btn-outline:hover{background:var(--verde-claro);color:var(--preto)}
+.btn-outline::after{content:'→';font-size:14px;transition:transform .3s}
+.btn-outline:hover::after{transform:translateX(4px)}
+
+/* ESPECIALIDADES */
+.espec{padding:80px 5% 120px;background:var(--preto2)}
+.espec-inner{max-width:1300px;margin:0 auto}
+.section-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.section-top h2{font-family:'Cinzel',serif;font-size:clamp(26px,3.2vw,44px);font-weight:300;line-height:1.3;color:var(--branco);letter-spacing:1px}
+.section-top h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro)}
+.section-top p{font-size:14px;line-height:2;color:var(--cinza);font-weight:200}
+.espec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--linha)}
+.espec-card{background:var(--preto2);padding:0;overflow:hidden;position:relative}
+.espec-img{width:100%;height:270px;object-fit:cover;object-position:center;filter:grayscale(25%) brightness(.65);transition:all .5s}
+.espec-card:hover .espec-img{filter:grayscale(0%) brightness(.8);transform:scale(1.04)}
+.espec-body{padding:36px 32px;border-top:1px solid var(--linha);position:relative}
+.espec-body::before{content:'';position:absolute;top:0;left:32px;width:0;height:1px;background:var(--verde-claro);transition:width .4s}
+.espec-card:hover .espec-body::before{width:calc(100% - 64px)}
+.espec-num{font-family:'Cinzel',serif;font-size:10px;color:var(--verde-claro);letter-spacing:3px;margin-bottom:12px;opacity:.55}
+.espec-title{font-family:'Cinzel',serif;font-size:17px;font-weight:300;color:var(--branco);margin-bottom:12px;letter-spacing:.5px}
+.espec-text{font-size:13px;line-height:1.9;color:var(--cinza);font-weight:200}
+.espec-tag{display:inline-flex;align-items:center;gap:8px;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--verde-claro);margin-top:20px;transition:gap .3s}
+.espec-card:hover .espec-tag{gap:14px}
+.espec-tag::after{content:'→'}
+
+/* RESULTADOS / EXPERIÊNCIA */
+.exp{padding:120px 5%;position:relative;overflow:hidden}
+.exp-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1543362906-acfc16c67564?w=1800&q=85') center/cover no-repeat;filter:grayscale(60%) brightness(.12)}
+.exp-bg::after{content:'';position:absolute;inset:0;background:rgba(6,8,10,.86)}
+.exp-inner{position:relative;z-index:2;max-width:1300px;margin:0 auto;text-align:center}
+.exp-inner .section-label{justify-content:center}
+.exp-inner .section-label::before{display:none}
+.exp-inner h2{font-family:'Cinzel',serif;font-size:clamp(26px,4vw,50px);font-weight:300;line-height:1.3;color:var(--branco);letter-spacing:1px;margin-bottom:24px}
+.exp-inner h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro)}
+.exp-inner>p{font-size:15px;line-height:2;color:var(--cinza);max-width:540px;margin:0 auto 80px;font-weight:200}
+.exp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--verde-sutil);margin-bottom:80px}
+.exp-card{background:rgba(6,8,10,.75);padding:44px 32px;text-align:center;border:1px solid var(--linha);backdrop-filter:blur(10px);transition:background .3s}
+.exp-card:hover{background:var(--verde-sutil)}
+.exp-icon{width:44px;height:44px;border:1px solid var(--linha-forte);display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.exp-icon svg{width:20px;height:20px;stroke:var(--verde-claro);fill:none;stroke-width:1.2}
+.exp-val{font-family:'Cinzel',serif;font-size:34px;font-weight:300;color:var(--verde-claro);line-height:1;margin-bottom:8px}
+.exp-val sup{font-size:16px;vertical-align:super}
+.exp-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cinza);font-weight:300}
+
+/* METODOLOGIA */
+.metodo{padding:120px 5%;background:var(--preto3)}
+.metodo-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.metodo-left h2{font-family:'Cinzel',serif;font-size:clamp(26px,3.5vw,44px);font-weight:300;color:var(--branco);letter-spacing:1px;margin-bottom:12px}
+.metodo-left h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro)}
+.metodo-left p{font-size:14px;line-height:2;color:var(--cinza);font-weight:200;margin-top:24px;margin-bottom:40px}
+.metodo-img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(20%) brightness(.8);border:1px solid var(--linha)}
+.metodo-steps{display:flex;flex-direction:column;gap:0}
+.m-step{padding:32px 0;border-bottom:1px solid var(--linha);display:flex;gap:28px;align-items:flex-start;cursor:default;transition:background .3s}
+.m-step:first-child{padding-top:0}
+.m-step:last-child{border-bottom:none}
+.m-num{font-family:'Cinzel',serif;font-size:11px;color:var(--verde-claro);letter-spacing:2px;opacity:.5;min-width:40px;padding-top:2px}
+.m-content h3{font-family:'Cinzel',serif;font-size:17px;font-weight:300;color:var(--branco);margin-bottom:10px;letter-spacing:.5px;transition:color .3s}
+.m-step:hover .m-content h3{color:var(--verde-claro)}
+.m-content p{font-size:13px;line-height:1.9;color:var(--cinza);font-weight:200}
+.m-tag{display:inline-block;margin-top:12px;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--verde-claro);border:1px solid rgba(26,122,94,.3);padding:5px 14px}
+
+/* DEPOIMENTOS */
+.deps{padding:80px 5% 120px;max-width:1300px;margin:0 auto}
+.deps-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:80px}
+.deps-top h2{font-family:'Cinzel',serif;font-size:clamp(24px,3vw,40px);font-weight:300;color:var(--branco);letter-spacing:1px}
+.deps-top h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro)}
+.deps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--linha)}
+.dep-card{background:var(--preto);padding:48px 40px;transition:background .3s}
+.dep-card:hover{background:var(--preto3)}
+.dep-estrelas{display:flex;gap:4px;margin-bottom:28px}
+.dep-estrela{width:11px;height:11px;background:var(--verde-claro);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.dep-aspas{font-family:'Cinzel',serif;font-size:56px;color:var(--verde-claro);opacity:.12;line-height:.5;margin-bottom:24px}
+.dep-texto{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;line-height:1.9;color:var(--cinza-claro);margin-bottom:36px}
+.dep-sep{width:36px;height:1px;background:var(--verde);opacity:.5;margin-bottom:24px}
+.dep-autor{display:flex;align-items:center;gap:14px}
+.dep-av{width:38px;height:38px;border:1px solid var(--verde-claro);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:13px;color:var(--verde-claro);font-weight:300}
+.dep-nome{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--branco);font-weight:300}
+.dep-loc{font-size:10px;color:var(--cinza);letter-spacing:1px;margin-top:2px}
+
+/* CONTATO */
+.contato{padding:120px 5%;background:var(--preto)}
+.cont-inner{max-width:1300px;margin:0 auto}
+.cont-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:start}
+.cont-left h2{font-family:'Cinzel',serif;font-size:clamp(28px,4vw,50px);font-weight:300;color:var(--branco);line-height:1.15;letter-spacing:1px;margin-bottom:16px}
+.cont-left h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--verde-claro)}
+.cont-left>p{font-size:14px;color:var(--cinza);line-height:2;font-weight:200;margin-bottom:52px}
+.cont-infos{display:flex;flex-direction:column;gap:28px}
+.ci{display:flex;gap:18px;align-items:flex-start}
+.ci-dot{width:1px;background:var(--verde-claro);margin-top:6px;align-self:stretch;max-height:44px;flex-shrink:0}
+.ci-text strong{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--verde-claro);margin-bottom:5px;font-weight:400}
+.ci-text span{font-size:14px;color:var(--cinza-claro);font-weight:200;line-height:1.8}
+.form-wrap{background:var(--preto2);border:1px solid var(--linha);padding:52px 48px}
+.form-wrap h3{font-family:'Cinzel',serif;font-size:21px;font-weight:300;color:var(--branco);letter-spacing:1px;margin-bottom:8px}
+.form-wrap>p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);margin-bottom:40px;font-weight:300}
+.fg{margin-bottom:28px}
+.fg label{display:block;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--verde-claro);margin-bottom:10px;font-weight:300}
+.fg input,.fg textarea,.fg select{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(26,122,94,.25);padding:12px 0;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--branco);outline:none;transition:border-color .3s;font-weight:200;resize:none;-webkit-appearance:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--verde-claro)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(122,136,148,.45)}
+.fg select option{background:var(--preto2);color:var(--branco)}
+.fgrow{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.btn-submit{width:100%;background:linear-gradient(135deg,var(--verde-escuro),var(--verde),var(--verde-claro),var(--verde));background-size:300% 300%;animation:greenShimmer 5s ease infinite;color:var(--branco);border:none;padding:18px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;cursor:none;margin-top:12px;font-weight:400;transition:transform .2s,box-shadow .2s}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(26,122,94,.35)}
+
+/* FOOTER */
+footer{background:var(--preto);border-top:1px solid var(--linha);padding:50px 5%}
+.foot-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:40px}
+.foot-logo{text-align:center}
+.foot-logo .logo-text{font-size:15px;letter-spacing:7px}
+.foot-logo .logo-sub{font-size:7px;margin-top:4px}
+.foot-left p,.foot-right p{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);font-weight:300;line-height:2}
+.foot-right{text-align:right}
+.foot-right a{color:var(--cinza);text-decoration:none;transition:color .3s;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:300;display:block;margin-bottom:4px}
+.foot-right a:hover{color:var(--verde-claro)}
+.foot-bottom{max-width:1300px;margin:32px auto 0;border-top:1px solid var(--linha);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.foot-bottom p{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(122,136,148,.4)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1024px){
+  .hero-nums{display:none}
+  .sobre,.cont-grid,.metodo-inner{grid-template-columns:1fr;gap:60px}
+  .section-top{grid-template-columns:1fr;gap:32px}
+  .espec-grid{grid-template-columns:1fr 1fr}
+  .exp-cards{grid-template-columns:1fr 1fr}
+  .deps-grid{grid-template-columns:1fr}
+  .foot-inner{grid-template-columns:1fr;text-align:center}
+  .foot-right{text-align:center}
+  .nav-links{display:none}
+  .fgrow{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .espec-grid{grid-template-columns:1fr}
+  .form-wrap{padding:32px 24px}
+  .exp-cards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="tel:+551198765432" class="nav-tel">(11) 99876-5432</a>
+    <div class="logo-wrap">
+      <div class="logo-top">
+        <div class="logo-line"></div>
+        <a class="logo-text" href="#">VITALE</a>
+        <div class="logo-line r"></div>
+      </div>
+      <div class="logo-sub">Nutrition · Dr. Rafael Monteiro</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Clínica</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#metodologia">Método</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-ornament" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="220" cy="220" r="200"/>
+    <circle cx="220" cy="220" r="155"/>
+    <circle cx="220" cy="220" r="110"/>
+    <circle cx="220" cy="220" r="65"/>
+    <line x1="220" y1="20" x2="220" y2="420"/>
+    <line x1="20" y1="220" x2="420" y2="220"/>
+    <line x1="79" y1="79" x2="361" y2="361"/>
+    <line x1="361" y1="79" x2="79" y2="361"/>
+    <path d="M220,70 L240,150 L320,150 L255,200 L280,285 L220,240 L160,285 L185,200 L120,150 L200,150 Z"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Ciência · Precisão · Performance</span>
+    </div>
+    <h1>Nutrição que<br><em>transforma</em><br>resultados</h1>
+    <p class="hero-subtitle">Consultoria nutricional clínica de alto padrão em São Paulo</p>
+    <p class="hero-desc">Protocolos nutricionais personalizados pelo Dr. Rafael Monteiro — onde a ciência da nutrição se une à excelência clínica para resultados reais, duradouros e mensuráveis.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-verde">Agendar consulta</a>
+      <a href="#especialidades" class="btn-ghost">Ver especialidades</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-nums">
+    <div class="hero-num-item">
+      <div class="hero-num-val">3.800<span style="font-size:15px;color:var(--verde-brilho)">+</span></div>
+      <div class="hero-num-label">Pacientes atendidos</div>
+    </div>
+    <div class="hero-num-item">
+      <div class="hero-num-val">10<span style="font-size:15px;color:var(--verde-brilho)">+</span></div>
+      <div class="hero-num-label">Anos de experiência</div>
+    </div>
+    <div class="hero-num-item">
+      <div class="hero-num-val">97<span style="font-size:15px;color:var(--verde-brilho)">%</span></div>
+      <div class="hero-num-label">Taxa de satisfação</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="div-line"></div>
+  <div class="div-ornament">Vitale Nutrition</div>
+  <div class="div-line r"></div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-imgs reveal">
+    <img class="img-principal" src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?w=700&q=85" alt="Dr. Rafael Monteiro — Nutricionista">
+    <img class="img-secundaria" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=85" alt="Consultório Vitale Nutrition">
+    <div class="sobre-badge">
+      <strong>10+</strong>
+      <span>anos de expertise</span>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:.2s">
+    <div class="section-label">O Profissional</div>
+    <h2>Dr. <em>Rafael Monteiro</em></h2>
+    <div class="sobre-divline"></div>
+    <p>Nutricionista clínico formado pela Universidade de São Paulo com mestrado em Nutrição Funcional e Metabolismo pelo Instituto de Ciências Biomédicas. Especialista certificado em nutrição esportiva, emagrecimento clínico e distúrbios metabólicos.</p>
+    <p>Com mais de 3.800 pacientes atendidos ao longo de uma década, o Dr. Rafael Monteiro consolidou uma abordagem que vai além das dietas convencionais: um método baseado em evidências científicas, bioquímica individual e acompanhamento contínuo para resultados que duram.</p>
+    <div class="sobre-crps">
+      <div class="crp-bloco">
+        <strong>CRN 12.547</strong>
+        <span>Registro profissional</span>
+      </div>
+      <div class="crp-bloco">
+        <strong>USP + ICB</strong>
+        <span>Formação</span>
+      </div>
+      <div class="crp-bloco">
+        <strong>Mestrado</strong>
+        <span>Nutrição Funcional</span>
+      </div>
+    </div>
+    <a href="#contato" class="btn-outline">Agendar consulta</a>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="espec" id="especialidades">
+  <div class="espec-inner">
+    <div class="section-top reveal">
+      <div>
+        <div class="section-label">Especialidades Clínicas</div>
+        <h2>Protocolos <em>exclusivos</em><br>para cada objetivo</h2>
+      </div>
+      <p>Cada plano nutricional é construído a partir de uma análise bioquímica completa e profundo conhecimento do seu histórico. Nenhum protocolo é igual — porque cada metabolismo é único.</p>
+    </div>
+    <div class="espec-grid reveal">
+      <div class="espec-card">
+        <img class="espec-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Emagrecimento Clínico">
+        <div class="espec-body">
+          <div class="espec-num">01 / Protocolo</div>
+          <div class="espec-title">Emagrecimento Clínico</div>
+          <p class="espec-text">Perda de gordura com preservação de massa muscular. Protocolo baseado em exames laboratoriais, análise metabólica e ajustes semanais. Resultado real, sem fórmulas genéricas.</p>
+          <div class="espec-tag">Saiba mais</div>
+        </div>
+      </div>
+      <div class="espec-card">
+        <img class="espec-img" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600&q=80" alt="Performance Esportiva">
+        <div class="espec-body">
+          <div class="espec-num">02 / Protocolo</div>
+          <div class="espec-title">Performance Esportiva</div>
+          <p class="espec-text">Nutrição periodizada para atletas e praticantes de esporte de alta performance. Periodização alimentar, suplementação racional e estratégias para maximizar rendimento e recuperação.</p>
+          <div class="espec-tag">Saiba mais</div>
+        </div>
+      </div>
+      <div class="espec-card">
+        <img class="espec-img" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Saúde Metabólica">
+        <div class="espec-body">
+          <div class="espec-num">03 / Protocolo</div>
+          <div class="espec-title">Saúde Metabólica</div>
+          <p class="espec-text">Controle e reversão de distúrbios como resistência à insulina, síndrome metabólica, dislipidemia e hiperuricemia. Abordagem funcional com foco em biomarcadores e qualidade de vida.</p>
+          <div class="espec-tag">Saiba mais</div>
+        </div>
+      </div>
+      <div class="espec-card">
+        <img class="espec-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" alt="Nutrição Executiva">
+        <div class="espec-body">
+          <div class="espec-num">04 / Protocolo</div>
+          <div class="espec-title">Nutrição para Executivos</div>
+          <p class="espec-text">Protocolos específicos para profissionais de alta demanda: foco, energia, gestão do estresse oxidativo e longevidade funcional. Alimentação inteligente integrada à sua rotina.</p>
+          <div class="espec-tag">Saiba mais</div>
+        </div>
+      </div>
+      <div class="espec-card">
+        <img class="espec-img" src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=600&q=80" alt="Nutrição Funcional">
+        <div class="espec-body">
+          <div class="espec-num">05 / Protocolo</div>
+          <div class="espec-title">Nutrição Funcional</div>
+          <p class="espec-text">Abordagem integrativa que considera inflamação, microbiota, eixo intestino-cérebro e modulação hormonal. Para quem busca saúde plena além dos padrões convencionais.</p>
+          <div class="espec-tag">Saiba mais</div>
+        </div>
+      </div>
+      <div class="espec-card">
+        <img class="espec-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Recomposição Corporal">
+        <div class="espec-body">
+          <div class="espec-num">06 / Protocolo</div>
+          <div class="espec-title">Recomposição Corporal</div>
+          <p class="espec-text">Protocolo exclusivo Vitale de ganho de massa com controle rigoroso de gordura corporal. Integração entre nutrição, treino e monitoramento semanal para transformação real e duradoura.</p>
+          <div class="espec-tag">Saiba mais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="exp">
+  <div class="exp-bg"></div>
+  <div class="exp-inner">
+    <div class="section-label reveal">A Experiência Vitale</div>
+    <h2 class="reveal">Ciência a serviço<br>da sua <em>performance</em></h2>
+    <p class="reveal">Do atendimento individualizado ao acompanhamento contínuo — cada detalhe da Vitale Nutrition foi estruturado para entregar o que realmente importa: resultados mensuráveis e duradouros.</p>
+    <div class="exp-cards reveal">
+      <div class="exp-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="exp-val">3.800<sup>+</sup></div>
+        <div class="exp-lbl">Pacientes atendidos</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </div>
+        <div class="exp-val">97<sup>%</sup></div>
+        <div class="exp-lbl">Taxa de satisfação</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="exp-val">10<sup>+</sup></div>
+        <div class="exp-lbl">Anos de experiência</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="exp-val">1</div>
+        <div class="exp-lbl">Clínica exclusiva SP</div>
+      </div>
+    </div>
+    <a href="#contato" class="btn-verde reveal">Quero conhecer a Vitale</a>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section class="metodo" id="metodologia">
+  <div class="metodo-inner">
+    <div class="reveal">
+      <div class="section-label">O Método</div>
+      <h2>Uma jornada<br><em>científica</em><br>personalizada</h2>
+      <p>Do primeiro contato à transformação final, cada etapa é conduzida com rigor científico, atenção individualizada e a dedicação que apenas um atendimento verdadeiramente exclusivo pode oferecer.</p>
+      <img class="metodo-img" src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=700&q=85" alt="Consultório Vitale">
+    </div>
+    <div class="metodo-steps reveal" style="transition-delay:.25s">
+      <div class="m-step">
+        <div class="m-num">01</div>
+        <div class="m-content">
+          <h3>Avaliação Clínica Completa</h3>
+          <p>Consulta presencial de 60 minutos com análise de composição corporal, histórico clínico detalhado, hábitos alimentares e objetivos. A base de tudo que vem depois.</p>
+          <div class="m-tag">60 min · Presencial</div>
+        </div>
+      </div>
+      <div class="m-step">
+        <div class="m-num">02</div>
+        <div class="m-content">
+          <h3>Análise Laboratorial</h3>
+          <p>Solicitação e interpretação de exames bioquímicos específicos: perfil hormonal, inflamatório, metabólico e micronutrientes. Entendemos o seu organismo de dentro para fora.</p>
+          <div class="m-tag">Exames personalizados</div>
+        </div>
+      </div>
+      <div class="m-step">
+        <div class="m-num">03</div>
+        <div class="m-content">
+          <h3>Protocolo Nutricional Exclusivo</h3>
+          <p>Elaboração do seu plano alimentar individualizado com estratégias de periodização, suplementação racional e ajustes progressivos. Nenhum plano de prateleira — tudo construído para você.</p>
+          <div class="m-tag">Protocolo sob medida</div>
+        </div>
+      </div>
+      <div class="m-step">
+        <div class="m-num">04</div>
+        <div class="m-content">
+          <h3>Acompanhamento Contínuo</h3>
+          <p>Retornos periódicos, suporte por canal exclusivo e reavaliações com ajuste de protocolo conforme sua evolução. Presença real do início ao resultado final.</p>
+          <div class="m-tag">Suporte contínuo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="deps" id="depoimentos">
+  <div class="deps-top reveal">
+    <div>
+      <div class="section-label" style="margin-bottom:16px">Depoimentos</div>
+      <h2>O que dizem<br>meus <em>pacientes</em></h2>
+    </div>
+    <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);font-weight:300">Experiências reais</p>
+  </div>
+  <div class="deps-grid reveal">
+    <div class="dep-card">
+      <div class="dep-estrelas"><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div></div>
+      <div class="dep-aspas">"</div>
+      <p class="dep-texto">Em 4 meses perdi 14 kg com saúde e mantive toda a minha massa muscular. O protocolo do Dr. Rafael é diferente de tudo que já tentei — é ciência aplicada com resultado real e acompanhamento de verdade.</p>
+      <div class="dep-sep"></div>
+      <div class="dep-autor"><div class="dep-av">MC</div><div><div class="dep-nome">Marcelo Costa</div><div class="dep-loc">Vila Olímpia · São Paulo</div></div></div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-estrelas"><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div></div>
+      <div class="dep-aspas">"</div>
+      <p class="dep-texto">Meu desempenho nos treinos de musculação melhorou significativamente depois que comecei o protocolo de performance. O Dr. Rafael entende de atleta — é detalhe e precisão em cada ajuste.</p>
+      <div class="dep-sep"></div>
+      <div class="dep-autor"><div class="dep-av">RB</div><div><div class="dep-nome">Ricardo Braga</div><div class="dep-loc">Moema · São Paulo</div></div></div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-estrelas"><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div><div class="dep-estrela"></div></div>
+      <div class="dep-aspas">"</div>
+      <p class="dep-texto">Minha resistência à insulina estava alta e os médicos já falavam em medicação. Com o plano nutricional da Vitale, em 3 meses todos os marcadores normalizaram. Impressionante. Atendimento único, personalizado.</p>
+      <div class="dep-sep"></div>
+      <div class="dep-autor"><div class="dep-av">FA</div><div><div class="dep-nome">Fernando Alves</div><div class="dep-loc">Jardins · São Paulo</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="cont-inner">
+    <div class="cont-grid">
+      <div class="cont-left reveal">
+        <div class="section-label">Agende sua Consulta</div>
+        <h2>Dê o primeiro<br>passo para sua<br><em>transformação</em></h2>
+        <p>Nossa equipe retornará em até 2 horas para confirmar seu agendamento e esclarecer todas as suas dúvidas. Vagas limitadas por compromisso com a qualidade do atendimento.</p>
+        <div class="cont-infos">
+          <div class="ci"><div class="ci-dot"></div><div class="ci-text"><strong>WhatsApp Exclusivo</strong><span>(11) 99876-5432</span></div></div>
+          <div class="ci"><div class="ci-dot"></div><div class="ci-text"><strong>E-mail</strong><span>contato@vitalenutricao.com.br</span></div></div>
+          <div class="ci"><div class="ci-dot"></div><div class="ci-text"><strong>Localização</strong><span>Av. Brigadeiro Faria Lima, 3.000<br>Itaim Bibi · São Paulo · SP</span></div></div>
+          <div class="ci"><div class="ci-dot"></div><div class="ci-text"><strong>Horário de Atendimento</strong><span>Segunda a sexta: 8h – 18h<br>Sábados: 8h – 12h</span></div></div>
+        </div>
+      </div>
+      <div class="form-wrap reveal" style="transition-delay:.2s">
+        <h3>VITALE NUTRITION</h3>
+        <p>Formulário de agendamento</p>
+        <div class="fgrow">
+          <div class="fg"><label>Nome completo</label><input type="text" placeholder="Seu nome"></div>
+          <div class="fg"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+        </div>
+        <div class="fgrow">
+          <div class="fg"><label>WhatsApp</label><input type="tel" placeholder="(11) 99999-0000"></div>
+          <div class="fg"><label>Objetivo principal</label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Emagrecimento Clínico</option>
+              <option>Performance Esportiva</option>
+              <option>Saúde Metabólica</option>
+              <option>Nutrição para Executivos</option>
+              <option>Nutrição Funcional</option>
+              <option>Recomposição Corporal</option>
+              <option>Não sei — quero uma avaliação</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Como nos encontrou?</label>
+          <select>
+            <option value="">Selecione</option>
+            <option>Instagram</option>
+            <option>Indicação de amigo</option>
+            <option>Google</option>
+            <option>LinkedIn</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensagem (opcional)</label><textarea rows="3" placeholder="Conte um pouco sobre seus objetivos..."></textarea></div>
+        <button class="btn-submit">Solicitar Agendamento</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-left">
+      <p>© 2025 Vitale Nutrition<br>CRN 12.547 · Dr. Rafael Monteiro</p>
+    </div>
+    <div class="foot-logo">
+      <div class="logo-top" style="justify-content:center">
+        <div class="logo-line"></div>
+        <span class="logo-text">VITALE</span>
+        <div class="logo-line r"></div>
+      </div>
+      <div class="logo-sub">Nutrition · Dr. Rafael Monteiro</div>
+    </div>
+    <div class="foot-right">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>Itaim Bibi · São Paulo · SP</p>
+    <p>Ciência · Precisão · Performance</p>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(2)';ring.style.opacity='.2';});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='.5';});
+});
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
